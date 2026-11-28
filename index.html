@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="description" content="Nexus Tweaks: lokale Gaming-Tools für Input-Analyse und FPS-Profile." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/nexus-icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./assets/nexus-icon.svg" />
+  <title>Nexus Tweaks — Gaming Optimizer</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./enhancements.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Nexus Tweaks Startseite"><span class="brand-mark">⌁</span><span>NEXUS<span>TWEAKS</span></span></a>
+      <p class="eyebrow">CONTROL CENTER</p>
+      <nav aria-label="Hauptnavigation">
+        <button class="nav-item active" data-view="overview"><span>▦</span> Übersicht</button>
+        <button class="nav-item" data-view="keyboard"><span>⌨</span> Keyboard</button>
+        <button class="nav-item" data-view="controller"><span>⌾</span> Controller</button>
+        <button class="nav-item" data-view="fps"><span>▰</span> FPS-Tweaks</button>
+        <button class="nav-item" data-view="profiles"><span>◫</span> Profile</button>
+      </nav>
+      <div class="sidebar-footer"><span class="status-dot"></span> Lokale Analyse<br><small>Keine Eingaben werden übertragen</small></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div><p class="eyebrow">SYSTEM STATUS</p><h1 id="page-title">Deine Eingaben im Blick</h1></div>
+        <div class="topbar-actions"><button class="install-app secondary" id="install-app" type="button" hidden>App installieren</button><div class="connection-pill"><span class="status-dot"></span><span id="device-status">Suche nach Geräten …</span></div></div>
+      </header>
+
+      <section class="view active" id="overview-view">
+        <div class="hero-card">
+          <div><p class="eyebrow aqua">LIVE INPUT ANALYZER</p><h2>Teste. Verstehe.<br><span>Stimme ab.</span></h2><p>Nexus Tweaks misst, was im Browser ankommt — transparent und ohne Pseudo-Optimierungen.</p><div class="hero-actions"><button class="primary" data-go="keyboard">Keyboard testen <span>→</span></button><button class="secondary" data-go="controller">Controller verbinden</button></div></div>
+          <div class="orbit" aria-hidden="true"><div class="orbit-inner"><span>LIVE</span><strong id="live-events">0</strong><small>EVENTS</small></div><i></i><b></b></div>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><span class="card-icon purple">⌨</span><div><small>KEYBOARD</small><strong id="keyboard-summary">Bereit zum Test</strong><p id="keyboard-sub">Noch keine Eingaben</p></div></article>
+          <article class="stat-card"><span class="card-icon aqua">⌾</span><div><small>CONTROLLER</small><strong id="controller-summary">Nicht verbunden</strong><p id="controller-sub">Gamepad-API wird geprüft</p></div></article>
+          <article class="stat-card"><span class="card-icon orange">◷</span><div><small>MESSUNG</small><strong id="interval-summary">—</strong><p>Event-Abstände, keine Latenz</p></div></article>
+        </div>
+        <section class="info-card"><div class="info-icon">i</div><div><strong>Was diese Werte bedeuten</strong><p>Die App misst den Abstand zwischen im Browser empfangenen Events. Das ist keine vollständige Eingabelatenz und keine USB-Pollingrate. Hardware- oder Windows-Einstellungen werden nicht verändert.</p></div></section>
+      </section>
+
+      <section class="view" id="keyboard-view">
+        <div class="section-heading"><div><p class="eyebrow aqua">KEYBOARD DIAGNOSTICS</p><h2>Keyboard testen</h2><p>Fokussiere diese Seite und drücke Tasten. Es werden nur Tastenereignisse in dieser App ausgewertet.</p></div><button class="secondary" id="clear-keyboard">Messung löschen</button></div>
+        <div class="diagnostic-grid">
+          <section class="panel keyboard-panel"><div class="panel-top"><div><small>LETZTE EINGABE</small><strong id="last-key">—</strong></div><span class="live-tag"><i></i> LIVE</span></div><div class="key-display" id="key-display"><span>Warte auf Eingabe</span></div><div class="pressed-wrap"><small>GEDRÜCKT</small><div id="pressed-keys" class="pressed-keys"><span class="empty">Keine Taste gehalten</span></div></div></section>
+          <section class="panel metrics-panel"><p class="eyebrow">EVENT-ABSTÄNDE</p><div class="metric-main"><strong id="median-interval">—</strong><span>ms Median</span></div><div class="metric-row"><span>Stichprobe</span><b id="event-sample">0 Events</b></div><div class="metric-row"><span>Streuung</span><b id="interval-spread">—</b></div><div class="metric-row"><span>Mehrfach-Eingaben</span><b id="repeat-count">0</b></div><p class="muted">Mehrfach-Eingaben können normale Tastenwiederholungen sein.</p></section>
+        </div>
+        <section class="panel recent-panel"><div class="panel-title"><div><h3>Letzte Events</h3><p>Lokale Sitzung</p></div><span id="event-count-badge" class="count-badge">0</span></div><div class="event-list" id="event-list"><p class="empty-state">Noch keine Events. Drücke eine Taste, um den Test zu starten.</p></div></section>
+      </section>
+
+      <section class="view" id="controller-view">
+        <div class="section-heading"><div><p class="eyebrow aqua">CONTROLLER DIAGNOSTICS</p><h2>Controller testen</h2><p>Verbinde einen Controller und drücke eine Taste. Browserzugriff auf Gamepads wird dann aktiviert.</p></div><button class="secondary" id="rescan-controller">Erneut suchen</button></div>
+        <div class="controller-banner" id="controller-banner"><span class="controller-symbol">⌾</span><div><strong>Kein Controller erkannt</strong><p>Verbinde dein Gamepad per USB oder Bluetooth und bewege eine Taste.</p></div></div>
+        <div class="controller-content disabled" id="controller-content">
+          <section class="panel stick-panel"><div class="panel-title"><div><h3>Stick-Analyse</h3><p id="active-controller-name">—</p></div><span class="live-tag"><i></i> LIVE</span></div><div class="stick-layout"><div><div class="stick-visual"><span class="cross horizontal"></span><span class="cross vertical"></span><span class="stick-dot" id="left-stick-dot"></span></div><small>LINKER STICK <b id="left-stick-values">0.00 / 0.00</b></small></div><div><div class="stick-visual"><span class="cross horizontal"></span><span class="cross vertical"></span><span class="stick-dot" id="right-stick-dot"></span></div><small>RECHTER STICK <b id="right-stick-values">0.00 / 0.00</b></small></div></div></section>
+          <section class="panel deadzone-panel"><div class="panel-top"><p class="eyebrow">INPUT-FILTER</p><label class="switch" title="Wirkt nur in Nexus Tweaks"><input id="filter-enabled" type="checkbox" checked /><span></span></label></div><h3 id="deadzone-value">8%</h3><input id="deadzone-slider" type="range" min="0" max="30" value="8" /><div class="range-labels"><span>0%</span><span>30%</span></div><button class="primary full" id="start-calibration">Drift messen</button><p class="muted" id="calibration-note">Misst 4 Sekunden in Ruhe und berechnet Zentrum und Deadzone.</p></section>
+          <section class="panel buttons-panel"><div class="panel-title"><div><h3>Tasten</h3><p>Aktueller Zustand</p></div></div><div class="gamepad-buttons" id="gamepad-buttons"></div></section>
+          <section class="panel output-panel"><div class="panel-title"><div><h3>Verarbeiteter Input</h3><p>Wird direkt im Nexus-Tweaks-Tester angewendet</p></div><span id="filter-status" class="filter-status">FILTER AKTIV</span></div><div class="output-grid"><div><small>ROH (LINKS)</small><strong id="raw-output">0.00 / 0.00</strong></div><div class="output-arrow">→</div><div><small>GEFILTERT</small><strong id="filtered-output">0.00 / 0.00</strong></div><div><small>ZENTRUMSKORREKTUR</small><strong id="center-output">0.00 / 0.00</strong></div></div></section>
+        </div>
+        <section class="info-card compact"><div class="info-icon">i</div><div><strong>Nur Vorschau</strong><p>Die Deadzone gilt nur für diese Browser-Ansicht und gespeicherte Nexus-Tweaks-Profile. Sie verändert weder Treiber noch Controller-Firmware.</p></div></section>
+      </section>
+
+      <section class="view" id="fps-view">
+        <div class="section-heading"><div><p class="eyebrow aqua">GAME-SPECIFIC FPS SETUP</p><h2>FPS-Tweaks</h2><p>Zwei sichere, rückgängig zu machende Profile. Sie erstellen eine Anleitung für die jeweiligen Spiel-Einstellungen und ändern Windows nicht.</p></div></div>
+        <div class="game-launch-grid" aria-label="Spiel auswählen">
+          <button class="game-launch-card minecraft-launch" type="button" data-game="minecraft"><img src="./assets/minecraft-card.png" alt="Blockwelt-Landschaft für Minecraft"/><span class="game-card-shade"></span><span class="game-card-badge">EMPFOHLEN</span><span class="game-card-copy"><small>MINECRAFT JAVA</small><strong>Minecraft FPS</strong><em>Profil öffnen <b>→</b></em></span></button>
+          <button class="game-launch-card fortnite-launch" type="button" data-game="fortnite"><img src="./assets/fortnite-card.png" alt="Battle-Royale-Insel mit Heißluftbus für Fortnite"/><span class="game-card-shade"></span><span class="game-card-badge purple-badge">COMPETITIVE</span><span class="game-card-copy"><small>FORTNITE</small><strong>Fortnite FPS</strong><em>Profil öffnen <b>→</b></em></span></button>
+        </div>
+        <section class="panel game-tweak-detail" id="game-tweak-detail" aria-live="polite">
+          <div class="detail-top"><div><p class="eyebrow aqua" id="game-detail-label">MINECRAFT JAVA</p><h3 id="game-detail-title">Minecraft FPS-Profil</h3><p id="game-detail-intro">Optimierte Einstellungen für stabilere Bildraten.</p></div><div class="detail-actions"><span class="progress-pill" id="game-profile-progress">0 / 0 erledigt</span><button class="secondary" id="close-game-detail" type="button">Schließen</button></div></div>
+          <div class="game-tweak-list" id="game-tweak-list"></div><button class="primary" id="download-game-profile" type="button">Profil-Anleitung laden <span>↓</span></button>
+        </section>
+        <section class="panel latency-panel">
+          <div><p class="eyebrow aqua">LOW-LATENCY PLAN</p><h3>So nah wie möglich an „Zero Input Delay“</h3><p>Null Verzögerung ist technisch nicht möglich. Dieser Plan konzentriert sich auf Einstellungen, die Eingabe-, Render- oder Anzeige-Wartezeit nachweisbar verringern können.</p><div class="latency-tags"><span>✓ richtiger Monitor-Hz</span><span>✓ V-Sync bewusst wählen</span><span>✓ Reflex / Anti-Lag testen</span><span>✓ FPS-Limit passend setzen</span></div></div>
+          <button class="primary" id="open-low-latency" type="button">Low-Latency-Plan öffnen <span>→</span></button>
+        </section>
+        <section class="panel tweak-catalog-panel" id="tweak-catalog-panel">
+          <div class="catalog-heading"><div><p class="eyebrow aqua">100 PRÜFBARE EINSTELLUNGEN</p><h3>Tweak-Katalog</h3><p>Keine Zauber-Tweaks: Jede Option beschreibt Nutzen und möglichen Nachteil. Hake nur Punkte ab, die zu deinem Setup passen.</p></div><span class="progress-pill" id="catalog-progress">0 / 100 geprüft</span></div>
+          <div class="catalog-controls"><label>Kategorie <select id="catalog-category" aria-label="Tweak-Kategorie"></select></label><label>Suche <input id="catalog-search" type="search" placeholder="z. B. V-Sync, Minecraft, Maus" /></label></div>
+          <div class="catalog-list" id="tweak-catalog-list" aria-live="polite"></div>
+        </section>
+        <section class="panel hardware-panel">
+          <div class="hardware-heading"><div><p class="eyebrow aqua">DEIN PC</p><h3>Hardware-Scan &amp; Empfehlungen</h3><p>Erkennt CPU, RAM, Grafikkarte und Windows-Version lokal. Daraus zeigt Nexus Tweaks nur passende Empfehlungen.</p></div><button class="secondary" id="scan-hardware" type="button">PC scannen</button></div>
+          <div class="hardware-summary" id="hardware-summary"><p class="muted">Noch kein Scan durchgeführt.</p></div>
+          <div class="hardware-recommendations" id="hardware-recommendations"></div>
+        </section>
+        <section class="panel preset-panel"><div><p class="eyebrow aqua">ONE-CLICK PRESETS</p><h3>Windows-Preset wählen</h3><p>Wähle einen Stil. Die enthaltenen Windows-Tweaks werden vor dem Anwenden angezeigt und gesichert.</p></div><div class="preset-grid"><button class="preset-card active" type="button" data-preset="recommended"><span>★ EMPFOHLEN</span><strong>Gaming Balanced</strong><em>Game Mode, keine Hintergrundaufnahme und direkte Maussteuerung.</em></button><button class="preset-card" type="button" data-preset="competitive"><span>⚡ COMPETITIVE</span><strong>Low Latency</strong><em>Alle verfügbaren Windows-Tweaks inklusive Höchstleistung.</em></button><button class="preset-card" type="button" data-preset="stable"><span>◌ STABIL</span><strong>Minimal</strong><em>Game Mode und Hintergrundaufnahme – mit wenig Eingriff.</em></button></div><p class="preset-selection" id="preset-selection">Ausgewählt: Gaming Balanced</p></section>
+        <section class="panel gpu-tweak-panel"><div><p class="eyebrow aqua">DUAL-GPU LAPTOPS</p><h3>Spiel der starken GPU zuweisen</h3><p>Bei Laptops mit iGPU und NVIDIA/AMD-GPU kann Windows ein Spiel sonst auf der sparsameren GPU starten. Trage den Pfad zur Spiel-EXE ein, z. B. die Fortnite- oder Minecraft-Java-EXE.</p><div class="gpu-input-row"><input id="gpu-exe-path" type="text" spellcheck="false" placeholder="C:\\Pfad\\zum\\Spiel.exe"/><button class="primary" id="apply-gpu-preference">Höchstleistungs-GPU setzen</button></div><p id="gpu-tweak-status" class="muted">Gilt nur für genau diese EXE. Windows kann einen Neustart des Spiels erfordern.</p></div></section>
+        <div class="driver-grid">
+          <article class="panel driver-card"><p class="eyebrow aqua">NVIDIA · PRO SPIEL</p><h3>NVIDIA App / Control Panel</h3><p>Unter <b>Graphics → Program Settings</b> das Spiel auswählen. Die Einstellung nur für dieses Spiel setzen.</p><ul><li><b>Power management:</b> Prefer maximum performance (mehr Strom und Wärme)</li><li><b>Low Latency Mode:</b> On bei DX9/DX11; bei NVIDIA Reflex im Spiel Reflex nutzen und nicht stapeln</li><li><b>Texture filtering quality:</b> Performance nur, wenn Bildqualität zweitrangig ist</li></ul><a class="text-link" href="https://www.nvidia.com/content/Control-Panel-Help/vLatest/en-us/mergedProjects/nv3d/Manage_3D_Settings_%28reference%29.htm" target="_blank" rel="noreferrer">Offizielle NVIDIA-Erklärung ↗</a></article>
+          <article class="panel driver-card"><p class="eyebrow aqua">AMD RADEON · PRO SPIEL</p><h3>AMD Software: Adrenalin</h3><p>Unter <b>Gaming → Games</b> das Profil des Spiels öffnen. Die Funktionen unterscheiden sich nach GPU, Treiber und Spiel-API.</p><ul><li><b>Radeon Anti-Lag:</b> bei unterstützten Spielen für geringere Render-Warteschlange testen</li><li><b>Radeon Chill:</b> aus, wenn ein FPS-Limit unerwünscht ist; Chill begrenzt die Bildrate zur Stromeinsparung</li><li>Kein globales Overclocking oder Spannungstuning durch Nexus Tweaks</li></ul><a class="text-link" href="https://www.amd.com/en/resources/support-articles/faqs/DH3-033.html" target="_blank" rel="noreferrer">Offizielle AMD-Erklärung ↗</a></article>
+        </div>
+        <section class="info-card"><div class="info-icon">i</div><div><strong>Warum Treiberprofile hier nicht automatisch gesetzt werden</strong><p>NVIDIA und AMD verwalten diese Werte in eigenen Treiber-Apps und unterstützen keine einheitliche, sichere Schreibschnittstelle. Die Profile werden deshalb pro Spiel empfohlen; so bleiben Treiberwerte nachvollziehbar und Updates können sie nicht still überschreiben.</p></div></section>
+        <section class="panel windows-tweak-panel"><div><p class="eyebrow aqua">WINDOWS GAMING</p><h3>Windows direkt optimieren</h3><p>Wähle nur die Einstellungen, die du möchtest. Beim Anwenden werden die bisherigen Werte automatisch gesichert.</p><div class="tweak-selector"><label><input type="checkbox" data-windows-tweak="gameMode" checked /> Game Mode aktivieren</label><label><input type="checkbox" data-windows-tweak="gameDvr" checked /> Hintergrundaufzeichnung ausschalten</label><label><input type="checkbox" data-windows-tweak="powerPlan" checked /> Höchstleistung aktivieren</label><label><input type="checkbox" data-windows-tweak="mouseAcceleration" checked /> Mausbeschleunigung ausschalten</label></div></div><div class="tweak-actions"><button class="primary" id="apply-windows-tweaks">Auswahl anwenden</button><button class="secondary" id="restore-windows-tweaks">Wiederherstellen</button><p id="windows-tweak-status" class="muted">Prüfe Windows-Unterstützung …</p></div></section>
+        <section class="info-card"><div class="info-icon">i</div><div><strong>Was nicht enthalten ist</strong><p>Keine Registry-, Timer- oder Dienst-Tweaks. Diese können Stottern verursachen und haben keinen zuverlässigen FPS-Gewinn. Die Profile sind für die jeweiligen Spielmenüs gedacht und lassen sich dort jederzeit zurückstellen.</p></div></section>
+      </section>
+
+      <section class="view" id="profiles-view">
+        <div class="section-heading"><div><p class="eyebrow aqua">LOCAL PROFILES</p><h2>Deine Profile</h2><p>Profile werden nur in diesem Browser gespeichert.</p></div><button class="primary" id="save-profile">Aktuelles Profil speichern</button></div>
+        <section class="panel profile-summary"><div><small>AKTUELLE DEADZONE</small><strong id="profile-deadzone">8%</strong></div><div><small>GESPEICHERTE PROFILE</small><strong id="profile-count">0</strong></div><div><small>GELTUNGSBEREICH</small><strong>Browser-Ansicht</strong></div><button class="secondary" id="reset-settings">Auf Standard zurücksetzen</button></section>
+        <div class="profiles-grid" id="profiles-list"><div class="empty-profiles">Noch keine Profile. Stelle eine Deadzone ein und speichere sie hier.</div></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="profile-dialog"><form method="dialog"><button class="close-dialog" value="cancel" aria-label="Schließen">×</button><p class="eyebrow aqua">NEUES PROFIL</p><h3>Profil speichern</h3><label for="profile-name">Name</label><input id="profile-name" maxlength="32" placeholder="z. B. Shooter" autocomplete="off"/><p class="muted">Gespeichert wird die Deadzone-Vorschau dieser App.</p><div class="dialog-actions"><button class="secondary" value="cancel">Abbrechen</button><button class="primary" id="confirm-save" value="default">Speichern</button></div></form></dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
