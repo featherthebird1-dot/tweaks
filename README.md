@@ -1,23 +1,19 @@
 # Nexus Tweaks
 
-Eine lokale Browser-App für transparente Keyboard- und Controller-Diagnose.
+Eine Windows-App für transparente Keyboard- und Controller-Diagnose. Die Dateien im Repository sind der Quellcode; die fertige Windows-Version wird als `Nexus Tweaks.exe` über die **Releases**-Seite bereitgestellt.
 
-## Start
+## Entwicklung im Browser
 
 ```bash
 cd inputtune
 npm start
 ```
 
-Danach `http://127.0.0.1:4173` im Browser öffnen. Die App benötigt keine Installation und keine externen Pakete. Die Gamepad-API funktioniert über `localhost` in vielen Browsern zuverlässiger als beim direkten Öffnen von `index.html`.
+Dieser Abschnitt ist nur für Entwickler: Danach `http://127.0.0.1:4173` im Browser öffnen. Zum normalen Nutzen ist die Windows-EXE gedacht.
 
-## Als App installieren
+## Windows-App
 
-Nexus Tweaks ist als installierbare Web-App umgesetzt. In Chrome oder Edge die lokale Adresse öffnen und den Button **App installieren** wählen (oder das Installationssymbol in der Adressleiste). Danach startet Nexus Tweaks in einem eigenen Fenster und bleibt mit den bereits geladenen Ansichten auch offline verfügbar.
-
-## Windows-EXE
-
-Die portable Windows-Version befindet sich nach dem Build im Ordner `release/Nexus Tweaks-win32-x64/`. Die Datei `Nexus Tweaks.exe` direkt starten; der restliche Ordner muss daneben bleiben, da er die App-Dateien enthält.
+Die portable Windows-Version wird über **Releases** geladen. Nach dem Entpacken `Nexus Tweaks.exe` starten; der restliche Ordner muss daneben bleiben, da er die App-Dateien enthält.
 
 ## Enthalten
 
