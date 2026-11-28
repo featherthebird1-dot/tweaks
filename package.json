@@ -1,0 +1,16 @@
+{
+  "name": "nexus-tweaks",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lokaler Gaming-Optimizer für Input- und FPS-Tweaks",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check app.js && node --check server.js && node --check electron-main.js",
+    "package:win": "electron-packager . \"Nexus Tweaks\" --platform=win32 --arch=x64 --out=release --overwrite --asar --prune=true"
+  },
+  "devDependencies": {
+    "@electron/packager": "^19.0.0",
+    "electron": "^40.0.0"
+  }
+}
