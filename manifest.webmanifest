@@ -1,0 +1,12 @@
+{
+  "name": "Nexus Tweaks",
+  "short_name": "Nexus",
+  "description": "Lokale Gaming-Tools für Input-Analyse und FPS-Profile.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d16",
+  "theme_color": "#080d16",
+  "icons": [{ "src": "./assets/nexus-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
